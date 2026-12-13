@@ -82,16 +82,22 @@ def show_recipes():
 def show_recipe_detail():
     """選択したレシピを取得する"""
     selected = recipe_listbox.curselection()
+    
+    if not selected:
+        return
+    
     index = selected[0]
     selected_recipe = filtered_recipes[index]
 
     recipe_name_label.config(text=selected_recipe["name"])
 
-    recipe_ingredients_label.config(text=selected_recipe["ingregients"])
-    recipe_instructions_label.config(text=selected_recipe["instructions"])
-
     recipe_ingredients = selected_recipe["ingredients"]
     instructions = selected_recipe["instructions"]
+
+    recipe_ingredients_label.config(text=recipe_ingredients)
+    recipe_instructions_label.config(text=instructions)
+
+   
 
 #-----------------------------------------
 #ウィンドウ・画面作成
