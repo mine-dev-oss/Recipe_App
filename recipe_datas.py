@@ -1,3 +1,4 @@
+
 recipes = [
     {"name": "親子丼",
      "category": "和食",
@@ -5,11 +6,11 @@ recipes = [
      "instructions": "材料を煮て、卵でとじる"},
     {"name": "カレーライス",
           "category": "洋食",
-          "ingredients": ["お肉", "じゃがいも", "にんじん", "玉ねぎ", "カレールゥ"],
+          "ingredients": ["豚肉", "じゃがいも", "にんじん", "玉ねぎ", "カレールゥ"],
           "instructions": "材料を炒めて、水を入れ沸騰したらカレールゥを入れる"},
     {"name": "麻婆豆腐",
          "category": "中華",
-         "ingredients": ["麻婆豆腐のもと", "豆腐", "ネギ"],
+         "ingredients": ["豆腐", "ネギ"],
          "instructions": "材料を炒めて、麻婆豆腐のもとを入れる"},
     {"name": "しょうが焼き",
          "category": "和食",
@@ -22,24 +23,49 @@ recipes = [
     {"name": "チンジャオロース",
          "category": "中華",
          "ingredients": ["牛肉", "たけのこ", "ピーマン"],
-         "instructions": "材料を炒めて、たれを絡ませる"}
+         "instructions": "材料を炒めて、たれを絡ませる"},
+     {"name": "肉じゃが",
+         "category": "和食",
+         "ingredients": ["じゃがいも", "にんじん", "玉ねぎ", "牛肉"],
+         "instructions": "肉と野菜を食べやすい大きさに切り、炒める。だし汁と調味料を加えて、具材が柔らかくなるまで煮込む。"},
+     {"name": "豚汁",
+         "category": "和食",
+         "ingredients": ["豚肉", "にんじん", "ごぼう", "さといも"],
+         "instructions": "豚肉と野菜を食べやすい大きさに切り、鍋で炒める。水とだしを加えて煮込み、具材に火が通ったら味噌を溶かし入れる。"},
+     {"name": "野菜炒め",
+              "category": "和食",
+              "ingredients": ["にんじん", "玉ねぎ", "チンゲン菜", "もやし", "ねぎ", "豚肉"],
+              "instructions": "野菜と肉を食べやすい大きさに切る。フライパンで肉を炒め、野菜を加えて火が通るまで炒める。最後に調味料で味を整える。"},
+     {"name": "ハンバーグ",
+              "category": "洋食",
+              "ingredients": ["ひき肉", "玉ねぎ", "卵", "パン粉"],
+              "instructions": "ひき肉と玉ねぎ、卵、パン粉を混ぜ合わせて形を整える。フライパンで両面を焼き、中まで火が通ったらソースをかける。"},
+     {"name": "ナポリタン",
+              "category": "洋食",
+              "ingredients": ["玉ねぎ", "ピーマン", "ウインナー"],
+              "instructions": "玉ねぎ、ピーマン、ウインナーを切って炒める。茹でたパスタを加え、ケチャップと調味料で味付けする。"},
+     {"name": "グラタン",
+              "category": "洋食",
+              "ingredients": ["マカロニ", "玉ねぎ", "鶏肉", "チーズ"],
+              "instructions": "鶏肉と野菜を食べやすい大きさに切って炒める。ホワイトソースと合わせて耐熱皿に入れ、チーズをのせてオーブンで焼く。"},
+     {"name": "餃子",
+              "category": "中華",
+              "ingredients": ["ひき肉", "ニラ", "餃子の皮", "キャベツ"],
+              "instructions": "ひき肉と刻んだ野菜、調味料を混ぜ合わせて餃子の皮で包む。フライパンで焼き、水を加えて蒸し焼きにする。"},
+     {"name": "回鍋肉",
+              "category": "中華",
+              "ingredients": ["豚肉", "キャベツ", "ピーマン"],
+              "instructions": "豚肉とキャベツ、ピーマンを食べやすい大きさに切る。豚肉と野菜を炒め、味噌や調味料を加えて全体に絡める。"},
+     {"name": "酢豚",
+              "category": "中華",
+              "ingredients": ["豚肉", "ピーマン", "たけのこ", "しいたけ", "にんじん"],
+              "instructions": "豚肉と野菜を食べやすい大きさに切る。豚肉に片栗粉をまぶして焼き、野菜と一緒に炒める。最後に甘酢あんを加えて絡める。"}
+     ]
 
-]
 
 # {"name": "",
-#          "category": "",
-#          "ingredients": [""],
-#          "instructions": ""}
+#  "category": "",
+#  "ingredients": [""],
+#  "instructions": ""}
 
-# 1. 処理の流れ
-# 例えば、ユーザーが「和食」を選択した場合、
-# 1. ユーザーが選択したカテゴリーを変数 selected_category に格納する。
-# 2. recipes の中身を for 文で1つずつ取り出す。
-# 3. 各レシピの category と selected_category を比較する。
-# 4. 一致したレシピの情報を表示する。
 
-# selected_category = "和食"
-
-# for recipe in recipes:
-#     if recipe["category"] == selected_category:
-#         print(recipe["name"])
