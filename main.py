@@ -74,11 +74,13 @@ def show_recipes():
     recipe_listbox.delete(0, tk.END)
     filtered_recipes.clear()
     for recipe in recipes:
-        if selected_category == recipe["category"]:
+        if selected_category == recipe["category"] and all(item in ingredients for item in recipe["ingredients"]):
             filtered_recipes.append(recipe)
     for recipe in filtered_recipes:
         recipe_listbox.insert(tk.END, recipe["name"])
-            
+
+
+
 def show_recipe_detail():
     """選択したレシピを取得する"""
     selected = recipe_listbox.curselection()
@@ -97,6 +99,13 @@ def show_recipe_detail():
     recipe_ingredients_label.config(text=recipe_ingredients)
     recipe_instructions_label.config(text=instructions)
 
+    recipe_frame.pack_forget()
+    detail_frame.pack()
+
+def back_to_recipes():
+    """レシピ一覧に戻る"""
+    detail_frame.pack_forget()
+    recipe_frame.pack()
    
 
 #-----------------------------------------
@@ -140,9 +149,6 @@ btn3.pack()
 #レシピ選定関連
 recipe_frame = tk.Frame(root)
 lbl4 = tk.Label(recipe_frame, text="レシピ選び")
-btn4 = tk.Button(recipe_frame,
-                 text="戻る",
-                 command=back_to_menu)
 category = tk.StringVar()
 category.set("和食")
 radio1 = tk.Radiobutton(recipe_frame,
@@ -161,6 +167,12 @@ btn7 = tk.Button(recipe_frame,
                  text="レシピを表示",
                  command=show_recipes)
 recipe_listbox = tk.Listbox(recipe_frame)
+btn8 = tk.Button(recipe_frame,
+                 text="詳細を見る",
+                 command=show_recipe_detail)
+btn4 = tk.Button(recipe_frame,
+                 text="戻る",
+                 command=back_to_menu)
 
 lbl4.pack()
 radio1.pack()
@@ -168,6 +180,7 @@ radio2.pack()
 radio3.pack()
 btn7.pack()
 recipe_listbox.pack()
+btn8.pack()
 btn4.pack()
 
 #-----------------------------------------
@@ -177,11 +190,16 @@ lbl6 = tk.Label(detail_frame, text="レシピ詳細")
 recipe_name_label = tk.Label(detail_frame, text="レシピ名")
 recipe_ingredients_label = tk.Label(detail_frame, text="材料")
 recipe_instructions_label = tk.Label(detail_frame, text="作り方")
+btn9 = tk.Button(detail_frame,
+                 text="戻る",
+                 command=back_to_recipes)
+
 
 lbl6.pack()
 recipe_name_label.pack()
 recipe_ingredients_label.pack()
 recipe_instructions_label.pack()
+btn9.pack()
 
 
 #-----------------------------------------
