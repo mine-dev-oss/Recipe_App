@@ -7,6 +7,7 @@ import json
 #データ管理
 ingredients = []
 filtered_recipes = []
+ingredient_vars = []
 
 #-----------------------------------------
 #画面切り替え
@@ -24,6 +25,7 @@ def register_ingredients():
 def choose_recipies():
     """レシピの選定に進む"""
     menu_frame.pack_forget()
+    show_recipes()
     recipe_frame.pack()
 
 #食材管理関連
@@ -32,24 +34,43 @@ def save_ingredients():
     with open("ingredients.json", "w", encoding="utf-8") as f:
         json.dump(ingredients, f, ensure_ascii=False)
 
+def refresh_ingredient_list():
+    """食材リストを３列で表示する"""
+    global ingredient_vars
+    ingredient_vars = []
+    for widget in ingredient_list_frame.winfo_children():
+        widget.destroy()
+
+    for index, ingredient in enumerate(ingredients):
+        var = tk.BooleanVar()
+        ingredient_vars.append(var)
+
+        check = tk.Checkbutton(ingredient_list_frame,
+                               text=ingredient,
+                               variable=var)
+        check.grid(row=index // 3,
+                   column=index % 3,
+                   sticky="w",
+                   padx=10,
+                   pady=5)
+
 def add_ingredient():
     """入力された食材を登録する"""
     ingredient = entry1.get().strip()
     if ingredient:
         ingredients.append(ingredient)
         entry1.delete(0, tk.END)
-        ingredient_listbox.insert(tk.END, ingredient)
+        refresh_ingredient_list()
         save_ingredients()
 
 def delete_ingredient():
     """選択した食材を削除する"""
-    selected = ingredient_listbox.curselection()
-    if selected:
-        for index in reversed(selected):
-            ingredient_listbox.delete(index)
+    for index in reversed(range(len(ingredients))):
+        if ingredient_vars[index].get():
             ingredients.pop(index)
-        
-        save_ingredients()
+
+    refresh_ingredient_list()
+    save_ingredients()
 
 def load_ingredients():
     """保存済み食材をアプリ起動時に復元する"""
@@ -58,9 +79,8 @@ def load_ingredients():
         with open("ingredients.json", "r", encoding="utf-8") as f:
             ingredients = json.load(f)
 
-        for ingredient in ingredients:
-            ingredient_listbox.insert(tk.END, ingredient)
-            
+        refresh_ingredient_list()
+        
     except FileNotFoundError:
         ingredients = []
 
@@ -96,7 +116,7 @@ def show_recipe_detail():
     recipe_ingredients = selected_recipe["ingredients"]
     instructions = selected_recipe["instructions"]
 
-    recipe_ingredients_label.config(text=recipe_ingredients)
+    recipe_ingredients_label.config(text="、".join(recipe_ingredients))
     recipe_instructions_label.config(text=instructions)
 
     recipe_frame.pack_forget()
@@ -120,14 +140,15 @@ menu_frame = tk.Frame(root)
 #-----------------------------------------
 #食材登録関連
 ingredient_frame = tk.Frame(root)
-lbl3 = tk.Label(ingredient_frame, text="食材")
+lbl3 = tk.Label(ingredient_frame, text="食材登録",
+                font=("メイリオ", 24, "bold"))
 btn5 = tk.Button(ingredient_frame,
                  text="食材を登録する",
                  command=add_ingredient)
 entry1 = tk.Entry(ingredient_frame)
+entry1.bind("<Return>", lambda event: add_ingredient())
 lbl5 = tk.Label(ingredient_frame, text="食材リスト")
-ingredient_listbox = tk.Listbox(ingredient_frame,
-                                selectmode=tk.EXTENDED)
+ingredient_list_frame = tk.Frame(ingredient_frame)
 btn6 = tk.Button(ingredient_frame,
                  text="選択した食材を削除",
                  command=delete_ingredient)
@@ -136,19 +157,20 @@ btn3 = tk.Button(ingredient_frame,
                  command=back_to_menu)
 
 
-lbl3.pack()
-entry1.pack()
-btn5.pack()
-lbl5.pack()
-ingredient_listbox.pack()
-btn6.pack()
-btn3.pack()
+lbl3.pack(pady=20)
+entry1.pack(pady=10)
+btn5.pack(pady=10)
+lbl5.pack(pady=10)
+ingredient_list_frame.pack(pady=10)
+btn6.pack(pady=10)
+btn3.pack(pady=20)
 
 
 #-----------------------------------------
 #レシピ選定関連
 recipe_frame = tk.Frame(root)
-lbl4 = tk.Label(recipe_frame, text="レシピ選び")
+lbl4 = tk.Label(recipe_frame, text="レシピ選定",
+                font=("メイリオ", 24, "bold"))
 category = tk.StringVar()
 category.set("和食")
 radio1 = tk.Radiobutton(recipe_frame,
@@ -174,20 +196,22 @@ btn4 = tk.Button(recipe_frame,
                  text="戻る",
                  command=back_to_menu)
 
-lbl4.pack()
-radio1.pack()
-radio2.pack()
-radio3.pack()
-btn7.pack()
-recipe_listbox.pack()
-btn8.pack()
-btn4.pack()
+lbl4.pack(pady=20)
+radio1.pack(pady=5)
+radio2.pack(pady=5)
+radio3.pack(pady=5)
+btn7.pack(pady=10)
+recipe_listbox.pack(pady=10)
+btn8.pack(pady=10)
+btn4.pack(pady=20)
 
 #-----------------------------------------
 #レシピ詳細関連
 detail_frame = tk.Frame(root)
-lbl6 = tk.Label(detail_frame, text="レシピ詳細")
-recipe_name_label = tk.Label(detail_frame, text="レシピ名")
+lbl6 = tk.Label(detail_frame, text="レシピ詳細",
+                font=("メイリオ", 24, "bold"))
+recipe_name_label = tk.Label(detail_frame, text="レシピ名",
+                             font=("メイリオ", 22, "bold"))
 recipe_ingredients_label = tk.Label(detail_frame, text="材料")
 recipe_instructions_label = tk.Label(detail_frame, text="作り方")
 btn9 = tk.Button(detail_frame,
@@ -195,29 +219,32 @@ btn9 = tk.Button(detail_frame,
                  command=back_to_recipes)
 
 
-lbl6.pack()
-recipe_name_label.pack()
-recipe_ingredients_label.pack()
-recipe_instructions_label.pack()
-btn9.pack()
+lbl6.pack(pady=20)
+recipe_name_label.pack(pady=20)
+recipe_ingredients_label.pack(pady=15)
+recipe_instructions_label.pack(pady=15)
+btn9.pack(pady=20)
 
 
 #-----------------------------------------
-lbl1 = tk.Label(menu_frame, text="レシピ提案アプリ")
+lbl1 = tk.Label(menu_frame, text="レシピ提案アプリ",
+                font=("メイリオ", 24, "bold"))
 btn1 = tk.Button(menu_frame,
                  text="食材の登録に進む",
-                 command=register_ingredients)
+                 command=register_ingredients,
+                 width=24, height=2)
 btn2 = tk.Button(menu_frame,
                  text="レシピの選定に進む", 
-                 command=choose_recipies)
+                 command=choose_recipies,
+                 width=24, height=2)
 
 #-----------------------------------------
 
 
 #-----------------------------------------
-lbl1.pack()
-btn1.pack()
-btn2.pack()
+lbl1.pack(pady=30)
+btn1.pack(pady=10)
+btn2.pack(pady=10)
 
 load_ingredients()
 
