@@ -1,5 +1,6 @@
 #インポート
 import tkinter as tk
+from tkinter import ttk
 from tkinter import messagebox
 from recipe_datas import recipes
 import json
@@ -36,9 +37,10 @@ def save_ingredients():
         json.dump(ingredients, f, ensure_ascii=False)
 
 def refresh_ingredient_list():
-    """食材リストを３列で表示する"""
+    """食材リストを６列で表示する"""
     global ingredient_vars
     ingredient_vars = []
+
     for widget in ingredient_list_frame.winfo_children():
         widget.destroy()
 
@@ -57,7 +59,22 @@ def refresh_ingredient_list():
                    pady=5)
 
     ingredient_list_frame.update_idletasks()
-    ingredient_canvas.configure(scrollregion=ingredient_canvas.bbox("all"))
+
+    canvas_width = ingredient_canvas.winfo_reqwidth()
+    frame_width = ingredient_list_frame.winfo_reqwidth()
+
+    x_position = max(0, (canvas_width - frame_width) // 2)
+
+    ingredient_canvas.coords(ingredient_canvas_window,
+                             x_position, 0)
+
+    content_width = max(canvas_width, x_position + frame_width)
+    frame_height = ingredient_list_frame.winfo_reqheight()
+    
+    ingredient_canvas.configure(
+        scrollregion=(0, 0, content_width, frame_height))
+    
+    ingredient_canvas.xview_moveto(0)
 
 def add_ingredient():
     """入力された食材を登録する"""
@@ -82,6 +99,7 @@ def delete_ingredient():
             ingredients.pop(index)
 
     refresh_ingredient_list()
+    ingredient_canvas.xview_moveto(0)
     save_ingredients()
 
 def load_ingredients():
@@ -147,6 +165,22 @@ root.geometry("1200x900")
 root.resizable(False, False)
 
 #-----------------------------------------
+#ttkスタイル設定
+style = ttk.Style()
+
+style.theme_use("clam")
+
+style.configure("Custom.TButton",
+                font=("メイリオ", 12),
+                padding=10,
+                background="#24476B",
+                foreground="white")
+
+style.map("Custom.TButton",
+          background=[("active", "#5B9BD5"),
+                      ("pressed", "#19334D")])
+
+#-----------------------------------------
 menu_frame = tk.Frame(root)
 
 #-----------------------------------------
@@ -171,7 +205,7 @@ ingredient_scrollbar = tk.Scrollbar(ingredient_canvas_frame,
 ingredient_canvas.configure(
     xscrollcommand=ingredient_scrollbar.set)
 ingredient_list_frame = tk.Frame(ingredient_canvas)
-ingredient_canvas.create_window((0,0),
+ingredient_canvas_window = ingredient_canvas.create_window((0,0),
                                 window=ingredient_list_frame,
                                 anchor="nw")
 
@@ -257,17 +291,14 @@ btn9.pack(pady=20)
 #-----------------------------------------
 lbl1 = tk.Label(menu_frame, text="レシピ提案アプリ",
                 font=("メイリオ", 24, "bold"))
-btn1 = tk.Button(menu_frame,
-                 text="食材の登録に進む",
-                 command=register_ingredients,
-                 width=24, height=2)
-btn2 = tk.Button(menu_frame,
-                 text="レシピの選定に進む", 
-                 command=choose_recipies,
-                 width=24, height=2)
-
-#-----------------------------------------
-
+btn1 = ttk.Button(menu_frame,
+                  text="食材の登録に進む",
+                  command=register_ingredients,
+                  style="Custom.TButton")
+btn2 = ttk.Button(menu_frame,
+                  text="レシピの選定に進む",
+                  command=choose_recipies,
+                  style="Custom.TButton")
 
 #-----------------------------------------
 lbl1.pack(pady=30)
