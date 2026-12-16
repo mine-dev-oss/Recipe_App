@@ -1,5 +1,6 @@
 #インポート
 import tkinter as tk
+from tkinter import messagebox
 from recipe_datas import recipes
 import json
 
@@ -47,21 +48,32 @@ def refresh_ingredient_list():
 
         check = tk.Checkbutton(ingredient_list_frame,
                                text=ingredient,
-                               variable=var)
-        check.grid(row=index // 3,
-                   column=index % 3,
+                               variable=var,
+                               font=("メイリオ", 12))
+        check.grid(row=index // 6,
+                   column=index % 6,
                    sticky="w",
                    padx=10,
                    pady=5)
 
+    ingredient_list_frame.update_idletasks()
+    ingredient_canvas.configure(scrollregion=ingredient_canvas.bbox("all"))
+
 def add_ingredient():
     """入力された食材を登録する"""
     ingredient = entry1.get().strip()
-    if ingredient:
-        ingredients.append(ingredient)
-        entry1.delete(0, tk.END)
-        refresh_ingredient_list()
-        save_ingredients()
+
+    if not ingredient:
+        return
+    
+    if ingredient in ingredients:
+        messagebox.showwarning("登録エラー", "この食材はすでに登録されています。")
+        return
+    
+    ingredients.append(ingredient)
+    entry1.delete(0, tk.END)
+    refresh_ingredient_list()
+    save_ingredients()
 
 def delete_ingredient():
     """選択した食材を削除する"""
@@ -131,7 +143,7 @@ def back_to_recipes():
 #-----------------------------------------
 #ウィンドウ・画面作成
 root = tk.Tk()
-root.geometry("800x600")
+root.geometry("1200x900")
 root.resizable(False, False)
 
 #-----------------------------------------
@@ -148,7 +160,23 @@ btn5 = tk.Button(ingredient_frame,
 entry1 = tk.Entry(ingredient_frame)
 entry1.bind("<Return>", lambda event: add_ingredient())
 lbl5 = tk.Label(ingredient_frame, text="食材リスト")
-ingredient_list_frame = tk.Frame(ingredient_frame)
+#ingredient_list_frame = tk.Frame(ingredient_frame)
+ingredient_canvas_frame = tk.Frame(ingredient_frame)
+ingredient_canvas = tk.Canvas(ingredient_canvas_frame,
+                              width=1100,
+                              height=500)
+ingredient_scrollbar = tk.Scrollbar(ingredient_canvas_frame,
+                                    orient="horizontal",
+                                    command=ingredient_canvas.xview)
+ingredient_canvas.configure(
+    xscrollcommand=ingredient_scrollbar.set)
+ingredient_list_frame = tk.Frame(ingredient_canvas)
+ingredient_canvas.create_window((0,0),
+                                window=ingredient_list_frame,
+                                anchor="nw")
+
+ingredient_canvas.pack(side="top")
+ingredient_scrollbar.pack(side="bottom", fill="x")
 btn6 = tk.Button(ingredient_frame,
                  text="選択した食材を削除",
                  command=delete_ingredient)
@@ -161,7 +189,7 @@ lbl3.pack(pady=20)
 entry1.pack(pady=10)
 btn5.pack(pady=10)
 lbl5.pack(pady=10)
-ingredient_list_frame.pack(pady=10)
+ingredient_canvas_frame.pack(pady=10)
 btn6.pack(pady=10)
 btn3.pack(pady=20)
 
