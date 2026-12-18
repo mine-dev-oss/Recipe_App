@@ -51,7 +51,9 @@ def refresh_ingredient_list():
         check = tk.Checkbutton(ingredient_list_frame,
                                text=ingredient,
                                variable=var,
-                               font=("メイリオ", 12))
+                               font=("メイリオ", 12),
+                               bg="#FFF9EF",
+                               activebackground="#FFF9EF")
         check.grid(row=index // 6,
                    column=index % 6,
                    sticky="w",
@@ -163,60 +165,82 @@ def back_to_recipes():
 root = tk.Tk()
 root.geometry("1200x900")
 root.resizable(False, False)
+root.configure(bg="#FFF9EF")
 
 #-----------------------------------------
 #ttkスタイル設定
 style = ttk.Style()
-
 style.theme_use("clam")
 
+#メニューボタン
 style.configure("Custom.TButton",
                 font=("メイリオ", 12),
                 padding=10,
-                background="#24476B",
+                background="#B94A3A",
                 foreground="white")
 
+#マウス操作時
 style.map("Custom.TButton",
-          background=[("active", "#5B9BD5"),
-                      ("pressed", "#19334D")])
+          background=[("active", "#D66A55"),
+                      ("pressed", "#92382D")])
 
 #-----------------------------------------
-menu_frame = tk.Frame(root)
+menu_frame = tk.Frame(root,
+                      bg="#FFF9EF")
 
 #-----------------------------------------
 #食材登録関連
-ingredient_frame = tk.Frame(root)
-lbl3 = tk.Label(ingredient_frame, text="食材登録",
-                font=("メイリオ", 24, "bold"))
-btn5 = tk.Button(ingredient_frame,
-                 text="食材を登録する",
-                 command=add_ingredient)
+ingredient_frame = tk.Frame(root,
+                            bg="#FFF9EF")
+lbl3 = tk.Label(ingredient_frame,
+                text="食材登録",
+                font=("メイリオ", 24, "bold"),
+                bg="#FFF9EF",
+                fg="#B94A3A")
+btn5 = ttk.Button(ingredient_frame,
+                  text="食材を登録する",
+                  command=add_ingredient,
+                  style="Custom.TButton")
 entry1 = tk.Entry(ingredient_frame)
 entry1.bind("<Return>", lambda event: add_ingredient())
-lbl5 = tk.Label(ingredient_frame, text="食材リスト")
+lbl5 = tk.Label(ingredient_frame,
+                text="食材リスト",
+                bg="#FFF9EF",
+                fg="#71875A",
+                font=("メイリオ", 14, "bold"))
 #ingredient_list_frame = tk.Frame(ingredient_frame)
-ingredient_canvas_frame = tk.Frame(ingredient_frame)
+ingredient_canvas_frame = tk.Frame(ingredient_frame,
+                                   bg="#FFF9EF")
 ingredient_canvas = tk.Canvas(ingredient_canvas_frame,
                               width=1100,
-                              height=500)
+                              height=400,
+                              bg="#FFF9EF",
+                              highlightthickness=0)
 ingredient_scrollbar = tk.Scrollbar(ingredient_canvas_frame,
                                     orient="horizontal",
-                                    command=ingredient_canvas.xview)
+                                    command=ingredient_canvas.xview,
+                                    bg="#FFF9EF",
+                                    troughcolor="#E8B94F",
+                                    activebackground="#B94A3A")
+
 ingredient_canvas.configure(
     xscrollcommand=ingredient_scrollbar.set)
-ingredient_list_frame = tk.Frame(ingredient_canvas)
+ingredient_list_frame = tk.Frame(ingredient_canvas,
+                                 bg="#FFF9EF")
 ingredient_canvas_window = ingredient_canvas.create_window((0,0),
                                 window=ingredient_list_frame,
                                 anchor="nw")
 
 ingredient_canvas.pack(side="top")
 ingredient_scrollbar.pack(side="bottom", fill="x")
-btn6 = tk.Button(ingredient_frame,
-                 text="選択した食材を削除",
-                 command=delete_ingredient)
-btn3 = tk.Button(ingredient_frame,
-                 text="戻る",
-                 command=back_to_menu)
+btn6 = ttk.Button(ingredient_frame,
+                  text="選択した食材を削除",
+                  command=delete_ingredient,
+                  style="Custom.TButton")
+btn3 = ttk.Button(ingredient_frame,
+                  text="戻る",
+                  command=back_to_menu,
+                  style="Custom.TButton")
 
 
 lbl3.pack(pady=20)
@@ -289,8 +313,11 @@ btn9.pack(pady=20)
 
 
 #-----------------------------------------
-lbl1 = tk.Label(menu_frame, text="レシピ提案アプリ",
-                font=("メイリオ", 24, "bold"))
+lbl1 = tk.Label(menu_frame,
+                text="レシピ提案アプリ",
+                font=("メイリオ", 24, "bold"),
+                bg="#FFF9EF",
+                fg="#B94A3A")
 btn1 = ttk.Button(menu_frame,
                   text="食材の登録に進む",
                   command=register_ingredients,
